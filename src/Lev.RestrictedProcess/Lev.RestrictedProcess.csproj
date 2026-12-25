@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Version>1.1.0</Version>
+    <Authors>auradite.cc, levelek1337</Authors>
+    <Company>auradite.cc, levelek1337</Company>
+    <AssemblyName>Lev.RestrictedProcess</AssemblyName>
+    <RootNamespace>Lev.RestrictedProcess</RootNamespace>
+    <Product>Lev.RestrictedProcess</Product>
+    <Copyright>Copyright (c) 2026 auradite.cc, levelek1337</Copyright>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+</Project>

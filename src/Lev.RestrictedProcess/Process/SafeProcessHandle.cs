@@ -1,0 +1,35 @@
+namespace Lev.RestrictedProcess
+{
+    using System;
+    using System.Diagnostics;
+
+    using Microsoft.Win32.SafeHandles;
+
+    internal sealed class SafeProcessHandle : SafeHandleZeroOrMinusOneIsInvalid
+    {
+        private static SafeProcessHandle invalidHandle = new SafeProcessHandle(IntPtr.Zero);
+
+        // Note that OpenProcess returns 0 on failure
+        internal SafeProcessHandle()
+            : base(true)
+        {
+        }
+
+        internal SafeProcessHandle(IntPtr handle)
+            : base(true)
+        {
+            this.SetHandle(handle);
+        }
+
+        internal void InitialSetHandle(IntPtr h)
+        {
+            Debug.Assert(this.IsInvalid, "Safe handle should only be set once");
+            this.handle = h;
+        }
+
+        protected override bool ReleaseHandle()
+        {
+            return NativeMethods.CloseHandle(this.handle);
+        }
+    }
+}
